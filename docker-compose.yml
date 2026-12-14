@@ -1,0 +1,16 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        VITE_LOCAL_ONLY: ${VITE_LOCAL_ONLY:-}
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY:-}
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - app-data:/data
+
+volumes:
+  app-data:
